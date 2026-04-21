@@ -1,3 +1,4 @@
+.editorconfig
 .luarc.json
 *.log
 .DS_Store

@@ -13,16 +13,24 @@ vim.api.nvim_create_autocmd("FileType", {
       cmd = { "lua-language-server" },
       name = "lua_ls",
       filetypes = { "lua" },
-      root_dir = vim.fs.dirname(vim.fs.find({ ".luarc.json", ".luarc.jsonc", ".git" }, { upward = true })[1]) or vim.fn.getcwd(),
+      root_dir = vim.fs.dirname(vim.fs.find({ ".luarc.json", ".luarc.jsonc", ".git" }, { upward = true })[1]) or
+      vim.fn.getcwd(),
       settings = {
         Lua = {
           hint = {
             enable = true,
-	    paramType = true,
-	    paramName = "Literal", -- "All", "Literal" or "Disable"
-	    setType = true
-	  }
-	}
+            paramType = true,
+            paramName = "Literal", -- "All", "Literal" or "Disable"
+            setType = true
+          },
+          runtime = {
+            path = vim.split(package.path, ";"),
+            version = "LuaJIT"
+          },
+          workspace = {
+            library = vim.env.VIMRUNTIME
+          }
+        }
       },
       on_attach = function(client, bufnr)
         vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
