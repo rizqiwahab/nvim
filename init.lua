@@ -1,43 +1,7 @@
 require("config.options")
-require("config.keymaps")
+require("config.pack.indent-blankline")
 
-vim.opt.autocomplete = true
-vim.opt.complete = "o"
-vim.opt.completeopt = "menu,menuone,noinsert,fuzzy,popup"
-
--- lsp configuration
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = "lua",
-  callback = function(args)
-    vim.lsp.start({
-      cmd = { "lua-language-server" },
-      name = "lua_ls",
-      filetypes = { "lua" },
-      root_dir = vim.fs.dirname(vim.fs.find({ ".luarc.json", ".luarc.jsonc", ".git" }, { upward = true })[1]) or
-      vim.fn.getcwd(),
-      settings = {
-        Lua = {
-          hint = {
-            enable = true,
-            paramType = true,
-            paramName = "Literal", -- "All", "Literal" or "Disable"
-            setType = true
-          },
-          runtime = {
-            path = vim.split(package.path, ";"),
-            version = "LuaJIT"
-          },
-          workspace = {
-            library = vim.env.VIMRUNTIME
-          }
-        }
-      },
-      on_attach = function(client, bufnr)
-        vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
-      end
-    })
-  end
-})
+vim.lsp.enable({ "lua_ls" })
 
 -- diagnostics configuration
 vim.diagnostic.config({
